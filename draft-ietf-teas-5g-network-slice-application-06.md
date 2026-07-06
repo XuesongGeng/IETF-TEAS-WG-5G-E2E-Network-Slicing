@@ -114,7 +114,7 @@ contributor:
 
 informative:
    I-D.ietf-dmm-tn-aware-mobility:
-   I-D.ietf-teas-5g-ns-ip-mpls:
+
 
    TS-23.501:
               title: "3GPP TS 23.501: System architecture for the 5G System (5GS)"
@@ -184,7 +184,7 @@ In {{!I-D.ietf-teas-ietf-network-slice-nbi-yang}}, the endpoints are identified 
 The 5G network slice as defined by 3GPP in {{TS-23.501}} does not take the transport network slice into consideration.  3GPP introduces the concept of 5G end-to-end network slice service, which is built on top of three network segments: Radio Access Network (RAN), Transport
 Network (TN) and Core Network (CN).  Transport network provides the required connectivity between RAN and CN or inside RAN/CN, with specific performance commitment.  The 5G end-to-end network slice services may have distinct topology and performance requirements on the underlying transport network.  The transport network should have thus capability to support multiple IETF network slices.  The decision about the number of such IETF network slices is deployment specific.
 
-This document focuses on the mapping between 5G network slices and the network slices in underlying Transport Networks.  Specifically, the document describes how RFC9543 Network Slice Services can be derived in the context of a 3GPP Network Slice Service in management, control and data planes, including exploring how 3GPP Slice Service parameters are mapped to parameters that are exposed in IETF service data models.  It is out of scope of this document to elaborate on the realization of IETF Network Slices as per {{!RFC9543}}. The realizations of RFC9543 network slices are discussed in {{!I-D.ietf-teas-enhanced-vpn}} {{?I-D.ietf-teas-nrp-scalability}} {{?I-D.ietf-teas-ns-ip-mpls}}, and a realization model for network slicing in IP/MPLS networks for fulfilling 5G slicing connectivity services is discussed in [I-D.ietf-teas-5g-ns-ip-mpls].
+This document focuses on the mapping between 5G network slices and the network slices in underlying Transport Networks.  Specifically, the document describes how RFC9543 Network Slice Services can be derived in the context of a 3GPP Network Slice Service in management, control and data planes, including exploring how 3GPP Slice Service parameters are mapped to parameters that are exposed in IETF service data models.  It is out of scope of this document to elaborate on the realization of IETF Network Slices as per {{!RFC9543}}. The realizations of RFC9543 network slices are discussed in {{!RFC9732}} {{?I-D.ietf-teas-nrp-scalability}} {{?I-D.ietf-teas-ns-ip-mpls}}, and a realization model for network slicing in IP/MPLS networks for fulfilling 5G slicing connectivity services is discussed in {{!RFC9889}}.
 
 # Terminology
 
@@ -841,7 +841,7 @@ VLAN ID carried in the data path traffic, and map the traffic to the correspondi
 Network slice INS1 between network functions CU and UPF can be mapped using the VLAN ID.  In this scenario, the VLANs assigned by network
 functions CU and UPF are used for the handoff to the provider network.
 
-Refer to section 4.1 of {{?I-D.ietf-teas-5g-ns-ip-mpls}} for details of this solution and how it is realized by provider network.
+Refer to section 4.1 of {{?RFC9889}} for details of this solution and how it is realized by provider network.
 
 ~~~
          <-------------------- INS1 ------------------->
@@ -875,7 +875,7 @@ Refer to section 4.1 of {{?I-D.ietf-teas-5g-ns-ip-mpls}} for details of this sol
 
 This section describes another solution for mapping the 5G E2E network slice traffic to IETF network slices based on MPLS/SR-MPLS labels/SIDs. The labels/SIDs carried in the packets sent from CU to UPF can be used by the provider edge (PE) nodes to infer the identification of the 5G E2E network slices and map the packet to the corresponding IETF network slice. {{Figure16}} shows an example where the 5G E2E network slice is mapped to IETF network slice INS1 using the MPLS label or SR-MPLS SID. In this case, the MPLS label or SR-MPLS SID is used for the handoff to the provider network.
 
-Refer to section 4.3 of {{?I-D.ietf-teas-5g-ns-ip-mpls}} for details of this solution and how it is realized by provider network.
+Refer to section 4.3 of {{!RFC9889}} for details of this solution and how it is realized by provider network.
 
 ~~~
          <-------------------- INS1 ------------------->
@@ -907,7 +907,7 @@ This section describes a solution for mapping the 5G  E2E network slice traffic 
 
 In this solution, the identification of the 5G E2E network slice may be embedded into IPv6 SIDs, where the 32-bit 3GPP network slice identification is mapped into the 128-bit IPv6 SID, thus the SRv6 SID is used for the handoff to the provider network.
 
-Refer to section 4.2 of {{?I-D.ietf-teas-5g-ns-ip-mpls}} for details of this solution and how it is realized by the provider network.
+Refer to section 4.2 of {{!RFC9889}} for details of this solution and how it is realized by the provider network.
 
 ~~~
          <-------------------- INS1 ------------------->
@@ -1634,19 +1634,19 @@ IP address in EP_Transport, redundant, can be removed */
 
 ## Example According to PE-mode with Meeting Point Extension of ACaaS (OPTION 3)
 
-This example is based on the Option 2 when SDP is located on the PE and utilizing the same approach for the data model of the Network Slice Service, but "attachment-circuits" section of the model is referring to the identifiers that are created using the data models specified in {{!I-D.draft-ietf-opsawg-teas-attachment-circuit}}
+This example is based on the Option 2 when SDP is located on the PE and utilizing the same approach for the data model of the Network Slice Service, but "attachment-circuits" section of the model is referring to the identifiers that are created using the data models specified in {{!RFC9834}}
 
 This example following the overall conception in {{ZSM-003}} of confederated data model approach and SDO Data Model cross-referencing in order to get quicker Service and Slice provisioning in multiple domains under various SDO areas of focus, fueling closed-loop automation direction in the Management lifecycle of Slices and Services.
 
 3GPP NRM Rel 18 LogicalInterfaceInfo (Section 6.3.35 of {{TS-28.541}}) represents 3GPP IOC with TN-related parameters of the 3GPP subsystem interpreted in this example (Option 3) as CE network configuration of current model and may be referenced as a 'peer-sap-id' remote endpoint of the attachment circuit with parameters as 'nf-termination-ip' and 'nf-termination-vlan' (see more on SAPs at {{!RFC9408}}; and parameters related to the physical connection and associated with Bearer Service "ietf-ac-svc:attachment-circuits:ietf-bearer-svc".
 
-3GPP NRM ConnectionPointInfo (Section 6.3 of {{TS-28.541}}) represents 3GPP IOC with link to the external IETF data model {{!I-D.draft-ietf-opsawg-teas-attachment-circuit}} in order to link the corresponding 3GPP subsystem Transport Network-related slice Meeting Point (Clause 6.3.18 of {{TS-28.541}}, EP_Transport) to the IETF Network Slice attachment circuit.
+3GPP NRM ConnectionPointInfo (Section 6.3 of {{TS-28.541}}) represents 3GPP IOC with link to the external IETF data model {{!RFC9834}} in order to link the corresponding 3GPP subsystem Transport Network-related slice Meeting Point (Clause 6.3.18 of {{TS-28.541}}, EP_Transport) to the IETF Network Slice attachment circuit.
 
 As the {{!RFC9453}} has flexibility of Network-Specific abstraction, a need for more attention to connectivity parameters was identified during collaboration activity in O-RAN Alliance Working Group 9 between the 3GPP SA5 representatives and IETF contributors.
 
-{{!I-D.draft-ietf-opsawg-teas-attachment-circuit}} is used jointly to the Network Slice Service YANG model  to capture and reflect IETF PE connectivity to 3GPP subsystem parameters such as:
+{{!RFC9834}} is used jointly to the Network Slice Service YANG model  to capture and reflect IETF PE connectivity to 3GPP subsystem parameters such as:
 
-- Physical parameters of the bearer, captured in the "ietf-bearer-svc" YANG Module of {{!I-D.draft-ietf-opsawg-teas-attachment-circuit}}, contains the physical connectivity parameters that the link is utilizing, site location, (3GPP) device information, the IETF PE is connected to, and administrative operational parameters as status and activation time constraints.
+- Physical parameters of the bearer, captured in the "ietf-bearer-svc" YANG Module of {{!RFC9834}}, contains the physical connectivity parameters that the link is utilizing, site location, (3GPP) device information, the IETF PE is connected to, and administrative operational parameters as status and activation time constraints.
 - Location information, correlated with NRM {{TS-28.623}} in corresponding 3GPP element id in Clause A 2.2.2 IOC ManagedElement.locationName attribute.
 - Logical connectivity parameters: e.g., VLAN, IPv4, and IPv6.
 - Routing protocols
