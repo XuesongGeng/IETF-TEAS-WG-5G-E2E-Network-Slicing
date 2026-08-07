@@ -583,11 +583,11 @@ The mapping process can be decomposed into the following logical steps:
 
 1. Endpoint Identification: The NSC derives the CE endpoints of the IETF Network Slice from the EP_Transport attributes. The IP address, optionally combined with logical interface identifiers (e.g., VLAN ID, MPLS label, or SR SID), is used to uniquely identify the CE endpoint associated with a 3GPP-managed function.
 
-2. Attachment Circuit Determination: The combination of the IP address and logical interface information (logicInterfaceType and logicInterfaceId) is used by the NSC to infer the appropriate attachment circuit (AC) parameters required to connect the CE endpoint to the provider network.
+2. Attachment Circuit Determination: The combination of the IP address (ipAddress attribute), logical interface information (localLogicalInterfaceInfo attribute) are used by the NSC to infer the appropriate attachment circuit (AC) parameters, derived from externalEndPointRefList attribute, represented as ConnectionPointInfo object(s), required to connect the CE endpoint to the provider network.
 
-3. Peer Endpoint Inference: The nextHopInfo attribute provides information about the adjacent transport node, which can assist the NSC in identifying the peer-side connectivity and validating the end-to-end slice topology.
+3. Trasport Network correlation: The nextHopInfo attribute (for up to Rel.17) and the externalEndPointRefList attribute represented as ConnectionPointInfo object(s) (from Rel.17 onwards) provides information about the adjacent transport node, which can assist the NSC in identifying the peer-side connectivity and validating the end-to-end slice topology.
 
-4. Service Requirement Mapping: The qosProfile attribute is used to derive Service Level Objectives (SLOs) for the IETF Network Slice Service. Additional Service Level Expectations (SLEs), if needed, may be inferred from higher-layer slice profiles or complemented with external information.
+4. Service Requirement Mapping: The qosProfile attribute is used to derive (interpret by NSC) IETF Network Slice Service's Service Level Objectives (SLOs). Additional Service Level Expectations (SLEs), if needed, may be inferred from higher-layer slice profiles (ServiceProfile via TopSliceSubnetProfile) or complemented with external information.
 
 This mapping is technology-agnostic and relies on the abstraction provided by the Network Slice Service Model (NSSM) defined in {{!I-D.ietf-teas-ietf-network-slice-nbi-yang}}. 
 
