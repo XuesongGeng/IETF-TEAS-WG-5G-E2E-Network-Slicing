@@ -583,7 +583,7 @@ The mapping process can be decomposed into the following logical steps:
 
 1. Endpoint Identification: The NSC derives the CE endpoints of the IETF Network Slice from the EP_Transport attributes. The IP address, optionally combined with logical interface identifiers (e.g., VLAN ID, MPLS label, or SR SID), is used to uniquely identify the CE endpoint associated with a 3GPP-managed function.
 
-2. Attachment Circuit Determination: The combination of the IP address (ipAddress attribute), logical interface information (localLogicalInterfaceInfo attribute) are used by the NSC to infer the appropriate attachment circuit (AC) parameters, derived from externalEndPointRefList attribute, represented as ConnectionPointInfo object(s), required to connect the CE endpoint to the provider network.
+2. Attachment Circuit Determination: The combination of the IP address (ipAddress attribute), logical interface information (localLogicalInterfaceInfo attribute) are used by the NSC to infer the appropriate attachment circuit (AC) parameters required to connect the CE endpoint to the provider network. The AC parameters are derived from externalEndPointRefList attribute, and represented as ConnectionPointInfo object(s).
 
 3. Trasport Network correlation: The nextHopInfo attribute (for up to Rel.17) and the externalEndPointRefList attribute represented as ConnectionPointInfo object(s) (from Rel.17 onwards) provides information about the adjacent transport node, which can assist the NSC in identifying the peer-side connectivity and validating the end-to-end slice topology.
 
