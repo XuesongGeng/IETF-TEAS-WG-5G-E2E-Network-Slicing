@@ -6,7 +6,7 @@ ipr: trust200902
 lang: en
 
 title: IETF Network Slice Application in 3GPP 5G End-to-End Network Slice
-docname: draft-ietf-teas-5g-network-slice-application-07
+docname: draft-ietf-teas-5g-network-slice-application-08
 date:
 
 area: Routing Area
