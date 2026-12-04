@@ -505,7 +505,7 @@ Note that in Figure 7 the IETF NSC is an external entity providing Network Slice
 
 2.  Based on the service requirement, the 3GPP management system derives requirements for the end-to-end network slice instance, which is defined in Service Profile (section 6.3.3 of {{TS-28.541}}).
 
-3.  Based on the Service Profile, the 3GPP management system determines the network functions and required resources in AN, CN and TN networks, and assigns the corresponding S-NSSAI value.
+3.  Based on the Service Profile, which includes corresponding S-NSSAI value, the 3GPP management system determines the network functions and required resources in AN, CN and TN networks.
 
 4. The 3GPP management system triggers the creation of the AN slice subnet instance within the RAN domain, which is out of the scope of this document.
 
